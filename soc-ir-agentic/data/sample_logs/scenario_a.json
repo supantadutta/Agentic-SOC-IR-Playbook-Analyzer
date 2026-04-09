@@ -1,0 +1,4 @@
+[
+  {"source": "auth", "event_type": "login", "event_time": "2026-01-01T00:00:00Z", "payload": {"user": "alice", "action": "login", "status": "failure", "src_ip": "10.1.2.3", "src_country": "US", "host": "vpn-gw"}},
+  {"source": "auth", "event_type": "login", "event_time": "2026-01-01T00:10:00Z", "payload": {"user": "alice", "action": "login", "status": "success", "src_ip": "185.220.101.1", "src_country": "RU", "host": "vpn-gw"}}
+]

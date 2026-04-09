@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormalizedSecurityEvent",
+  "type": "object",
+  "required": ["event_id", "timestamp", "action"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "user": {"type": ["string", "null"]},
+    "src_ip": {"type": ["string", "null"]},
+    "src_country": {"type": ["string", "null"]},
+    "host": {"type": ["string", "null"]},
+    "action": {"type": "string"},
+    "status": {"type": ["string", "null"]},
+    "process_name": {"type": ["string", "null"]},
+    "command_line": {"type": ["string", "null"]},
+    "destination_ip": {"type": ["string", "null"]},
+    "destination_domain": {"type": ["string", "null"]},
+    "bytes_out": {"type": ["integer", "null"]},
+    "tags": {"type": "array", "items": {"type": "string"}}
+  }
+}

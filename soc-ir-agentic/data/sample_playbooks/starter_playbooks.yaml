@@ -1,0 +1,66 @@
+playbooks:
+  - id: account-compromise
+    name: Account Compromise Playbook
+    category: credential-attack
+    metadata:
+      version: 1.0
+      owner: soc
+    trigger_conditions:
+      - successful-login-after-many-failures
+      - first-seen-country-login
+    required_evidence:
+      - login_failures
+      - successful_login
+      - geo_anomaly
+    triage_questions:
+      - Was MFA challenged?
+      - Is source IP known to user?
+    decision_tree:
+      - if: risk_score >= 75
+        then: confirmed_incident
+      - if: risk_score >= 50
+        then: likely_incident
+      - else: suspicious
+    severity_modifiers:
+      external_source: +10
+    confidence_modifiers:
+      ioc_match: +0.05
+    attack_mappings:
+      - tactic: Credential Access
+        technique: T1110
+    response_steps:
+      - disable user
+      - reset password
+      - block IP
+      - create ticket
+    containment_recommendations:
+      - enforce MFA reset
+      - isolate affected endpoint
+    analyst_checklist:
+      - Verify impossible travel history
+      - Review recent mail-forwarding rules
+    closure_criteria:
+      - credentials rotated
+      - user confirmed legitimate or compromise contained
+  - id: suspicious-powershell
+    name: Suspicious PowerShell / Script Abuse
+    category: execution
+    metadata:
+      version: 1.0
+      owner: soc
+    trigger_conditions: [encoded-powershell]
+    required_evidence: [process_tree, commandline, dns]
+    triage_questions: ["Did script contact known bad IOC?"]
+    decision_tree:
+      - if: risk_score >= 75
+        then: confirmed_incident
+      - else: likely_incident
+    severity_modifiers: {}
+    confidence_modifiers: {}
+    attack_mappings:
+      - tactic: Execution
+        technique: T1059.001
+    response_steps: [terminate process, isolate host, quarantine hash]
+    containment_recommendations: ["Block egress domain and IP"]
+    analyst_checklist: ["Collect script block logs"]
+    closure_criteria: ["No recurrent beaconing for 24h"]
