@@ -1,0 +1,7 @@
+{
+  "iocs": [
+    {"type": "ip", "value": "185.220.101.1", "reputation": 0.95, "source": "demo_feed"},
+    {"type": "domain", "value": "malicious-command.example", "reputation": 0.9, "source": "demo_feed"},
+    {"type": "hash", "value": "deadbeef", "reputation": 0.99, "source": "demo_feed"}
+  ]
+}
